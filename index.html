@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080910">
+
+<title>ESHU CODEX — Access Portal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+--bg:#080910;
+--panel:#10121d;
+--line:rgba(165,150,255,.17);
+--muted:#9298ad;
+--white:#f7f7ff;
+--purple:#9b7bff;
+--cyan:#5ee7ef;
+--green:#39d99a
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--white);
+font-family:'DM Sans',sans-serif;
+overflow-x:hidden
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-1;
+background:
+radial-gradient(ellipse at 12% 0%,rgba(112,75,230,.19),transparent 36%),
+radial-gradient(ellipse at 92% 26%,rgba(42,191,205,.12),transparent 32%),
+linear-gradient(180deg,#090a13,#080910 70%)
+}
+
+a{color:inherit;text-decoration:none}
+
+.wrap{
+width:min(1120px,92%);
+margin:auto
+}
+
+.top{
+height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid rgba(255,255,255,.07)
+}
+
+.brand{
+font:700 19px 'Space Grotesk';
+letter-spacing:1px;
+display:flex;
+align-items:center
+}
+
+.brand img{
+width:34px;
+height:34px;
+object-fit:cover;
+border-radius:9px;
+margin-right:9px
+}
+
+.nav{
+display:flex;
+gap:28px;
+color:#aeb2c4;
+font-size:13px
+}
+
+.nav a:hover{color:white}
+
+.pillbtn,.btn{
+border:0;
+border-radius:12px;
+padding:12px 17px;
+font-weight:800;
+color:#090a12;
+background:linear-gradient(110deg,var(--purple),var(--cyan));
+cursor:pointer;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:9px
+}
+
+.hero{
+padding:78px 0 52px;
+text-align:center
+}
+
+.eyebrow{
+display:inline-flex;
+align-items:center;
+gap:8px;
+border:1px solid var(--line);
+background:rgba(255,255,255,.04);
+border-radius:99px;
+padding:8px 13px;
+color:#c9c0ff;
+font-size:11px;
+letter-spacing:1.7px;
+font-weight:800
+}
+
+.pulse{
+width:7px;
+height:7px;
+background:var(--green);
+border-radius:50%;
+box-shadow:0 0 12px var(--green)
+}
+
+h1{
+font:700 clamp(40px,8vw,76px)/1.04 'Space Grotesk';
+letter-spacing:-3px;
+margin:22px 0 14px
+}
+
+.gradient{
+background:linear-gradient(100deg,#fff 12%,#b8a4ff 55%,#66e8ee);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent
+}
+
+.hero p{
+color:var(--muted);
+font-size:16px;
+max-width:590px;
+margin:0 auto 25px;
+line-height:1.7
+}
+
+.hero-actions{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap
+}
+
+.btn.secondary{
+color:#e9e7ff;
+background:rgba(255,255,255,.055);
+border:1px solid var(--line)
+}
+
+.metrics{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+max-width:650px;
+margin:40px auto 0
+}
+
+.metric{
+padding:16px;
+border:1px solid var(--line);
+background:rgba(255,255,255,.025);
+border-radius:15px
+}
+
+.metric strong{
+display:block;
+font:700 19px 'Space Grotesk'
+}
+
+.metric small{
+color:var(--muted);
+font-size:11px
+}
+
+.section{
+margin:22px 0 26px;
+padding:27px;
+border:1px solid var(--line);
+border-radius:22px;
+background:linear-gradient(145deg,rgba(20,22,37,.94),rgba(12,14,24,.9));
+box-shadow:0 20px 70px rgba(0,0,0,.22)
+}
+
+.sectionhead{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+margin-bottom:21px
+}
+
+.sectionhead h2{
+font:700 20px 'Space Grotesk';
+margin:0
+}
+
+.sectionhead p{
+margin:5px 0 0;
+color:var(--muted);
+font-size:12px
+}
+
+.tag{
+font-size:10px;
+color:var(--cyan);
+border:1px solid rgba(94,231,239,.25);
+padding:7px 10px;
+border-radius:99px;
+white-space:nowrap
+}
+
+.platforms{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px
+}
+
+.platform{
+display:flex;
+align-items:center;
+gap:13px;
+padding:15px;
+border:1px solid var(--line);
+border-radius:14px;
+background:rgba(255,255,255,.025);
+transition:.2s
+}
+
+.platform:hover,.product:hover{
+transform:translateY(-2px);
+border-color:rgba(94,231,239,.55);
+background:rgba(94,231,239,.045)
+}
+
+.picon{
+width:40px;
+height:40px;
+display:grid;
+place-items:center;
+border-radius:12px;
+background:rgba(155,123,255,.12);
+color:#b9a7ff;
+font-size:18px;
+flex-shrink:0
+}
+
+.platform b,.product b{
+display:block;
+font-size:13px
+}
+
+.platform small,.product small{
+color:var(--muted);
+font-size:11px
+}
+
+.notice{
+padding:14px;
+border-radius:12px;
+background:rgba(255,190,92,.07);
+border:1px solid rgba(255,190,92,.18);
+color:#e8c995;
+font-size:12px;
+line-height:1.6
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px
+}
+
+.product{
+border:1px solid var(--line);
+border-radius:14px;
+padding:16px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+transition:.2s
+}
+
+.productleft{
+display:flex;
+align-items:center;
+gap:12px
+}
+
+.shop{
+font-size:11px;
+font-weight:800;
+color:var(--cyan);
+white-space:nowrap
+}
+
+.tutorial video{
+width:100%;
+max-height:520px;
+background:#05060b;
+border-radius:15px;
+border:1px solid var(--line)
+}
+
+.tutorial .hint{
+font-size:12px;
+color:var(--muted);
+margin-top:10px
+}
+
+/* EAT TO ACCESS BUTTON */
+
+.access-button{
+width:100%;
+margin-top:22px;
+padding:17px;
+font-size:16px;
+border-radius:14px;
+box-shadow:0 5px 25px rgba(94,231,239,.12);
+transition:.2s
+}
+
+.access-button:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 30px rgba(94,231,239,.25)
+}
+
+.footer{
+margin-top:50px;
+padding:28px 0;
+border-top:1px solid rgba(255,255,255,.07);
+color:var(--muted);
+font-size:12px
+}
+
+.footrow{
+display:flex;
+justify-content:space-between;
+gap:15px;
+flex-wrap:wrap
+}
+
+.float{
+position:fixed;
+right:20px;
+bottom:20px;
+width:54px;
+height:54px;
+border-radius:50%;
+display:grid;
+place-items:center;
+background:#20bd70;
+color:white;
+font-size:23px;
+box-shadow:0 8px 30px #20bd7050;
+z-index:100
+}
+
+.toast{
+position:fixed;
+left:50%;
+bottom:24px;
+transform:translate(-50%,20px);
+opacity:0;
+background:#202437;
+border:1px solid var(--line);
+padding:11px 16px;
+border-radius:10px;
+font-size:12px;
+transition:.2s;
+pointer-events:none
+}
+
+.toast.show{
+opacity:1;
+transform:translate(-50%,0)
+}
+
+@media(max-width:700px){
+.nav{display:none}
+.hero{padding:58px 0 35px}
+h1{letter-spacing:-2px}
+.section{padding:19px}
+.platforms{grid-template-columns:repeat(2,1fr)}
+.products{grid-template-columns:1fr}
+.metrics{gap:7px}
+.metric{padding:12px}
+.metric strong{font-size:16px}
+}
+
+@media(max-width:420px){
+.platforms{grid-template-columns:1fr}
+.sectionhead{align-items:flex-start}
+.tag{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header class="top">
+
+<a class="brand" href="#home">
+<img src="/hh.jpeg" alt="ESHU CODEX">
+ESHU CODEX
+</a>
+
+<nav class="nav">
+<a href="#home">HOME</a>
+<a href="#access">ACCESS</a>
+<a href="#tutorial">TUTORIAL</a>
+<a href="#products">SERVICES</a>
+</nav>
+
+<a class="pillbtn" href="#products">
+EXPLORE <i class="fa-solid fa-arrow-right"></i>
+</a>
+
+</header>
+
+<main id="home">
+
+<section class="hero">
+
+<div class="eyebrow">
+<span class="pulse"></span>
+PREMIUM DIGITAL PORTAL
+</div>
+
+<h1>
+<span class="gradient">ESHU ACCESS</span>
+<br>WEB V2
+</h1>
+
+<p>
+A clean, modern portal for ESHU CODEX services,
+helpful tutorials and support. Simple to use.
+Built for mobile and desktop.
+</p>
+
+<div class="hero-actions">
+
+<a class="btn" href="#access">
+Explore access
+<i class="fa-solid fa-arrow-down"></i>
+</a>
+
+<a class="btn secondary" href="#tutorial">
+<i class="fa-solid fa-circle-play"></i>
+Watch tutorial
+</a>
+
+</div>
+
+<div class="metrics">
+
+<div class="metric">
+<strong>24/7</strong>
+<small>SUPPORT CHANNEL</small>
+</div>
+
+<div class="metric">
+<strong>V2.0</strong>
+<small>PORTAL VERSION</small>
+</div>
+
+<div class="metric">
+<strong>SECURE</strong>
+<small>ADMIN AREA</small>
+</div>
+
+</div>
+
+</section>
+
+<!-- LOGIN PLATFORMS -->
+
+<section class="section" id="access">
+
+<div class="sectionhead">
+
+<div>
+<h2>
+<i class="fa-solid fa-right-to-bracket" style="color:var(--purple)"></i>
+Login platforms
+</h2>
+<p>Use the official platform sign-in flow where applicable.</p>
+</div>
+
+<span class="tag">PLATFORM ACCESS</span>
+
+</div>
+
+<div class="platforms">
+
+<a class="platform" target="_blank" rel="noopener noreferrer"
+href="https://auth.garena.com/universal/oauth?platform=3&response_type=code&locale=en-SG&client_id=100067&redirect_uri=https://api.ff.garena.co.id/auth/auth/callback_n?site=https://api-discountstore.kiosgamer.gameid.garena.co.id/oauth/callback_redirect/">
+<span class="picon"><i class="fa-brands fa-facebook-f"></i></span>
+<span><b>Facebook</b><small>Open Facebook</small></span>
+</a>
+
+<a class="platform" target="_blank" rel="noopener noreferrer"
+href="https://auth.garena.com/universal/oauth?platform=5&response_type=code&locale=en-SG&client_id=100067&redirect_uri=https://api.ff.garena.co.id/auth/auth/callback_n?site=https://api-discountstore.kiosgamer.gameid.garena.co.id/oauth/callback_redirect/">
+<span class="picon"><i class="fa-brands fa-vk"></i></span>
+<span><b>VK</b><small>Open VK</small></span>
+</a>
+
+<a class="platform" target="_blank" rel="noopener noreferrer"
+href="https://auth.garena.com/universal/oauth?platform=7&response_type=code&locale=en-SG&client_id=100067&redirect_uri=https://api.ff.garena.co.id/auth/auth/callback_n?site=https://api-discountstore.kiosgamer.gameid.garena.co.id/oauth/callback_redirect/">
+<span class="picon"><i class="fa-solid fa-mobile-screen"></i></span>
+<span><b>Huawei</b><small>Huawei account</small></span>
+</a>
+
+<a class="platform" target="_blank" rel="noopener noreferrer"
+href="https://auth.garena.com/universal/oauth?platform=8&response_type=code&locale=en-SG&client_id=100067&redirect_uri=https://api.ff.garena.co.id/auth/auth/callback_n?site=https://api-discountstore.kiosgamer.gameid.garena.co.id/oauth/callback_redirect/">
+<span class="picon"><i class="fa-brands fa-google"></i></span>
+<span><b>Google</b><small>Google account</small></span>
+</a>
+
+<a class="platform" target="_blank" rel="noopener noreferrer"
+href="https://auth.garena.com/universal/oauth?platform=10&response_type=code&locale=en-SG&client_id=100067&redirect_uri=https://api.ff.garena.co.id/auth/auth/callback_n?site=https://api-discountstore.kiosgamer.gameid.garena.co.id/oauth/callback_redirect/">
+<span class="picon"><i class="fa-brands fa-apple"></i></span>
+<span><b>Apple / iCloud</b><small>Apple account</small></span>
+</a>
+
+<a class="platform" target="_blank" rel="noopener noreferrer"
+href="https://auth.garena.com/universal/oauth?platform=11&response_type=code&locale=en-SG&client_id=100067&redirect_uri=https://api.ff.garena.co.id/auth/auth/callback_n?site=https://api-discountstore.kiosgamer.gameid.garena.co.id/oauth/callback_redirect/">
+<span class="picon"><i class="fa-brands fa-x-twitter"></i></span>
+<span><b>Twitter / X</b><small>Open X</small></span>
+</a>
+
+</div>
+
+<p class="notice" style="margin-top:16px">
+<i class="fa-solid fa-circle-info"></i>
+For your safety, sign in only on the platform's official website.
+This portal does not collect passwords, session cookies or account access tokens.
+</p>
+
+</section>
+
+<!-- TUTORIAL -->
+
+<section class="section" id="tutorial">
+
+<div class="sectionhead">
+
+<div>
+<h2>
+<i class="fa-solid fa-play" style="color:var(--cyan)"></i>
+How to use
+</h2>
+<p>Watch the ESHU CODEX walkthrough.</p>
+</div>
+
+<span class="tag">VIDEO GUIDE</span>
+
+</div>
+
+<div class="tutorial">
+
+<video controls preload="metadata" playsinline
+poster="/assets/tutorial-poster.jpg">
+
+<source src="/eshu.mp4" type="video/mp4">
+
+Your browser does not support HTML video.
+
+</video>
+
+<div class="hint">
+Watch the complete ESHU CODEX walkthrough before continuing.
+</div>
+
+<a class="btn access-button"
+href="https://t.me/Accesssss_token_bot"
+target="_blank"
+rel="noopener noreferrer"
+data-event="get_access_clicked">
+
+<i class="fa-solid fa-bolt"></i>
+EAT TO ACCESS
+<i class="fa-solid fa-arrow-right"></i>
+
+</a>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="section" id="products">
+
+<div class="sectionhead">
+
+<div>
+<h2>
+<i class="fa-solid fa-cubes" style="color:var(--purple)"></i>
+Services & products
+</h2>
+<p>Contact support for availability and details.</p>
+</div>
+
+<span class="tag">ESHU SERVICES</span>
+
+</div>
+
+<div class="products">
+
+<div class="product">
+<div class="productleft">
+<span class="picon"><i class="fa-solid fa-calendar-days"></i></span>
+<span>
+<b>30 Days Ban</b>
+<small>Ask for service details</small>
+</span>
+</div>
+
+<a class="shop"
+href="https://wa.me/918123561579?text=Hello%20ESHU%20CODEX%2C%20I%20want%2030%20Days%20Access.%20Please%20send%20details."
+target="_blank" rel="noopener"
+data-event="product_clicked">
+CONTACT <i class="fa-solid fa-arrow-up-right-from-square"></i>
+</a>
+</div>
+
+<div class="product">
+<div class="productleft">
+<span class="picon"><i class="fa-solid fa-infinity"></i></span>
+<span>
+<b>Permanent ban tool</b>
+<small>Ask for service details</small>
+</span>
+</div>
+
+<a class="shop"
+href="https://wa.me/918123561579?text=Hello%20ESHU%20CODEX%2C%20I%20want%20Permanent%20Access.%20Please%20send%20details."
+target="_blank" rel="noopener"
+data-event="product_clicked">
+CONTACT <i class="fa-solid fa-arrow-up-right-from-square"></i>
+</a>
+</div>
+
+<div class="product">
+<div class="productleft">
+<span class="picon"><i class="fa-solid fa-heart"></i></span>
+<span>
+<b>Daily 220 Likes</b>
+<small>Daily likes service</small>
+</span>
+</div>
+
+<a class="shop"
+href="https://wa.me/918123561579?text=Hello%20ESHU%20CODEX%2C%20I%20want%20Daily%20220%20Likes.%20Please%20send%20details."
+target="_blank" rel="noopener"
+data-event="product_clicked">
+CONTACT <i class="fa-solid fa-arrow-up-right-from-square"></i>
+</a>
+</div>
+
+<div class="product">
+<div class="productleft">
+<span class="picon"><i class="fa-solid fa-shield-halved"></i></span>
+<span>
+<b>Main ID Safe Panel</b>
+<small>Ask for service details</small>
+</span>
+</div>
+
+<a class="shop"
+href="https://wa.me/918123561579?text=Hello%20ESHU%20CODEX%2C%20I%20want%20Main%20ID%20Safe%20service.%20Please%20send%20details."
+target="_blank" rel="noopener"
+data-event="product_clicked">
+CONTACT <i class="fa-solid fa-arrow-up-right-from-square"></i>
+</a>
+</div>
+
+<div class="product">
+<div class="productleft">
+<span class="picon"><i class="fa-solid fa-circle-info"></i></span>
+<span>
+<b>Number to Information</b>
+<small>Ask for service details</small>
+</span>
+</div>
+
+<a class="shop"
+href="https://wa.me/918123561579?text=Hello%20ESHU%20CODEX%2C%20I%20want%20Number%20to%20Information.%20Please%20send%20details."
+target="_blank" rel="noopener"
+data-event="product_clicked">
+CONTACT <i class="fa-solid fa-arrow-up-right-from-square"></i>
+</a>
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="footrow">
+
+<span>
+<b style="color:#fff">ESHU CODEX</b> · ACCESS WEB V2
+</span>
+
+<span>
+Support: +91 81235 61579 ·
+<a href="/admin.html">Admin</a>
+</span>
+
+<span>© 2026 ESHU CODEX</span>
+
+</div>
+
+</footer>
+
+</div>
+
+<!-- WHATSAPP GROUP -->
+
+<a class="float"
+href="https://chat.whatsapp.com/LduGI4KkJ7tB0iK7Neai6R?s=cl&p=a&iam=2"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="WhatsApp group"
+data-event="contact_clicked">
+
+<i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+<div class="toast" id="toast">Done</div>
+
+<script>
+
+async function logEvent(event){
+
+try{
+
+await fetch('/api/log',{
+method:'POST',
+headers:{
+'Content-Type':'application/json'
+},
+body:JSON.stringify({event})
+});
+
+}catch(_){}
+
+}
+
+document.querySelectorAll('[data-event]').forEach(el=>{
+
+el.addEventListener('click',()=>{
+
+logEvent(el.dataset.event);
+
+});
+
+});
+
+document.querySelector('#tutorial video').addEventListener(
+'play',
+()=>logEvent('tutorial_opened'),
+{once:true}
+);
+
+</script>
+
+</body>
+</html>
